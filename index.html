@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf7f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 4h8v3c4 2 7 6 7 11 0 6-5 10-11 10S5 24 5 18c0-5 3-9 7-11z' fill='%23e56a38'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="ui/fonts/aref-ruqaa-arabic-700-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="ui/poster.jpg">
+<title>النزلة · استوديو تلوين الفخار AR</title>
+<style>
+/* fonts bundled (SIL Open Font Licence) so it works offline and inside the APK */
+@font-face{font-family:"Aref Ruqaa";font-weight:700;font-display:swap;src:url(ui/fonts/aref-ruqaa-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Cairo";font-weight:400;font-display:swap;src:url(ui/fonts/cairo-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Cairo";font-weight:400;font-display:swap;src:url(ui/fonts/cairo-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cairo";font-weight:600;font-display:swap;src:url(ui/fonts/cairo-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Cairo";font-weight:600;font-display:swap;src:url(ui/fonts/cairo-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cairo";font-weight:700;font-display:swap;src:url(ui/fonts/cairo-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Cairo";font-weight:700;font-display:swap;src:url(ui/fonts/cairo-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Montserrat";font-weight:500;font-display:swap;src:url(ui/fonts/montserrat-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:600;font-display:swap;src:url(ui/fonts/montserrat-latin-600-normal.woff2) format("woff2")}
+/* Visual identity: "El Nazla — A pottery village in Fayoum" poster.
+   Watercolour on warm paper · calligraphic red title · Nile blue · palm green · desert sand · terracotta pots */
+:root{--paper:#faf7f0;--paper2:#fdf3e4;--ink:#3f3c37;--mut:#8b7f72;--red:#bc3529;--pot:#e56a38;--pot2:#ba3727;--sand:#f8b05e;--stone:#fed8a3;
+--nile:#3ab3e4;--nile2:#0168a6;--palm:#478144;--leaf:#93a63f;--line:#ecdcc4;--card:rgba(255,253,248,.78)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%;margin:0;color:var(--ink);font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;overflow:hidden;color-scheme:light}
+body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0);background:var(--paper);position:relative}
+/* paper grain over everything */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .35 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;pointer-events:none}
+button{font:inherit;color:inherit;cursor:pointer}
+/* header: calligraphic brand like the poster title */
+header{display:flex;align-items:center;gap:6px;padding:8px 12px 4px;position:relative;z-index:2}
+.brand{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+header h1{margin:0;font-family:"Aref Ruqaa","Cairo",serif;font-weight:700;color:var(--red);font-size:2.55rem;line-height:.9;white-space:nowrap;margin-top:-4px}
+.tag{font-family:"Montserrat",system-ui,sans-serif;font-size:.5rem;font-weight:600;letter-spacing:.3em;color:var(--ink);direction:ltr;white-space:nowrap;opacity:.85}
+.ib{border:1px solid var(--line);background:var(--card);color:var(--red);border-radius:14px;min-width:42px;height:42px;display:inline-grid;place-items:center;padding:0 8px;box-shadow:0 2px 6px rgba(120,70,30,.08)}
+.ib:active{transform:scale(.94)}.ib.on{background:var(--red);color:#fff;border-color:var(--red)}
+.ar{border:0;border-radius:22px;padding:0 14px 0 12px;height:42px;font-weight:700;color:#fff;display:inline-flex;align-items:center;gap:6px;
+background:linear-gradient(135deg,var(--nile),var(--nile2));box-shadow:0 6px 16px rgba(1,104,166,.3);font-family:"Montserrat","Cairo",sans-serif;letter-spacing:.08em}
+.ar:active{transform:scale(.95)}
+/* stage: watercolour Nile, palms and sand behind the vase */
+main{flex:1;min-height:0;position:relative}
+main::before{content:"";position:absolute;inset:-8px 0 0;pointer-events:none;background:url(ui/stage.webp) center 38%/cover no-repeat;opacity:.88}
+#c{width:100%;height:100%;display:block;touch-action:none;position:relative;z-index:1}
+#hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:.78rem;color:var(--mut);pointer-events:none;z-index:2}
+/* splash = the poster */
+#load{position:fixed;inset:0;z-index:50;background:var(--paper) url(ui/poster.jpg) center top/contain no-repeat;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:10px;
+padding:0 24px calc(28px + env(safe-area-inset-bottom,0));transition:opacity .6s}
+#load.out{opacity:0;pointer-events:none}
+#load .bar{width:min(240px,60%);height:5px;border-radius:9px;background:rgba(188,53,41,.15);overflow:hidden}
+#load .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sand),var(--red));transition:width .25s}
+#loadtxt{font-size:.82rem;font-weight:600;color:var(--ink);background:rgba(250,247,240,.85);padding:4px 12px;border-radius:99px;text-align:center}
+/* panel: torn watercolour paper */
+#panel{position:relative;z-index:2;padding:34px 12px calc(10px + env(safe-area-inset-bottom,0));display:grid;gap:10px;max-height:46vh;overflow:auto;
+background:url(ui/wash-panel.webp) center top/1200px 300px no-repeat,linear-gradient(transparent 40px,#fde7cb 40px)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tool{border:1.5px solid #f1d2ad;background:rgba(255,253,248,.7);border-radius:16px;padding:9px 2px 7px;display:grid;gap:3px;justify-items:center;font-size:.8rem;font-weight:600;color:var(--ink)}
+.tool svg{width:26px;height:26px;color:var(--pot)}
+.tool.on{border-color:var(--red);background:#fff8f0;color:var(--red);font-weight:700;box-shadow:0 3px 10px rgba(188,53,41,.14)}
+.tool.on svg{color:var(--red);stroke-width:2.1}
+.sl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sl label{font-size:.76rem;font-weight:600;color:#7a5a40;display:grid;gap:2px}
+.sl input{width:100%;accent-color:var(--red)}
+.sw{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.sw button{width:32px;height:32px;border-radius:50%;border:2px solid #fffaf2;box-shadow:0 0 0 1px rgba(90,50,20,.18),inset 0 -5px 8px rgba(0,0,0,.12)}
+.sw button.on{box-shadow:0 0 0 3px var(--ink),inset 0 -5px 8px rgba(0,0,0,.12)}
+.sw input{width:38px;height:38px;border:0;background:none;padding:0}
+.sw .fill{margin-inline-start:auto;border:1.5px solid var(--red);color:var(--red);background:rgba(255,253,248,.7);width:auto;height:34px;border-radius:12px;padding:0 12px;box-shadow:none;font-size:.82rem;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.sw .fill svg{width:17px;height:17px}
+/* AR fallback sheet */
+#modal{position:fixed;inset:0;background:rgba(40,25,15,.55);display:flex;align-items:center;justify-content:center;z-index:9;padding:12px}
+#sheet{background:var(--paper) url(ui/stage.webp) center 70%/cover no-repeat;border-radius:22px;width:min(560px,100%);padding:12px;display:grid;gap:10px;box-shadow:0 20px 50px rgba(60,30,10,.35)}
+#mvbox model-viewer{width:100%;height:56vh;background:transparent}
+.arbtn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--nile),var(--nile2));color:#fff;border:0;border-radius:24px;padding:13px 22px;font-size:1rem;font-weight:700;box-shadow:0 6px 16px rgba(1,104,166,.35);font-family:inherit}
+.row{display:flex;gap:8px}.row>*{flex:1;text-align:center;text-decoration:none;color:var(--red);border:1.5px solid var(--red);background:rgba(255,253,248,.8);border-radius:14px;padding:11px;font-size:.9rem;font-weight:700}
+.note{font-size:.78rem;color:var(--mut);margin:0}
+/* AR overlay */
+#arroot{position:fixed;inset:0;pointer-events:none;visibility:hidden;background:transparent;touch-action:none;z-index:20}
+#arroot.live{pointer-events:auto;visibility:visible}
+#artop{position:absolute;top:calc(10px + env(safe-area-inset-top,0));left:10px;right:10px;display:flex;gap:6px;justify-content:space-between;pointer-events:none}
+#artop button{pointer-events:auto}#artop .g{display:flex;gap:6px}
+#arroot .ib{background:rgba(250,247,240,.92)}
+#arhint{position:absolute;top:calc(64px + env(safe-area-inset-top,0));left:12px;right:12px;text-align:center;background:rgba(250,247,240,.93);color:var(--ink);border-radius:16px;padding:10px 12px;font-size:.86rem;font-weight:600;line-height:1.6;pointer-events:none;
+border-bottom:3px solid var(--nile);box-shadow:0 6px 18px rgba(0,0,0,.2)}
+#arroot #panel{position:absolute;left:0;right:0;bottom:0;max-height:40vh}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></symbol>
+<symbol id="i-brush" viewBox="0 0 24 24"><path d="M18.4 2.6a2 2 0 0 1 3 3L12 15l-3-3z"/><path d="M7 14c-1.7 0-3 1.3-3 3 0 1.3-1 2-2 2 1 1.5 3 2 4.5 2 2.3 0 4.5-1.7 4.5-4 0-1.7-1.3-3-3-3z"/></symbol>
+<symbol id="i-blend" viewBox="0 0 24 24"><path d="M12 2.7c-3.5 4.2-6 7.6-6 10.8a6 6 0 0 0 12 0c0-3.2-2.5-6.6-6-10.8z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></symbol>
+<symbol id="i-pot" viewBox="0 0 24 24"><path d="M9 3h6v2.6c3 1.6 5 4.6 5 8.1C20 18 16.4 21 12 21s-8-3-8-7.3c0-3.5 2-6.5 5-8.1z"/><path d="M6.5 10.5h.01M10 9.5h.01M14 9.5h.01M17.5 10.5h.01M8 14h.01M12 13.5h.01M16 14h.01M10 17.5h.01M14 17.5h.01" stroke-width="2.6"/></symbol>
+<symbol id="i-erase" viewBox="0 0 24 24"><path d="M20 20H8.5l-4.9-4.9a2 2 0 0 1 0-2.8l9.7-9.7a2 2 0 0 1 2.8 0l5.3 5.3a2 2 0 0 1 0 2.8L11.5 20"/><path d="m7 10.9 6.1 6.1"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="m5 9-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></symbol>
+<symbol id="i-bucket" viewBox="0 0 24 24"><path d="m19 11-8-8-8 8 8 8z"/><path d="M20 16s2 2.5 2 4a2 2 0 0 1-4 0c0-1.5 2-4 2-4z"/></symbol>
+</defs></svg>
+<header><div class="brand"><h1>النزلة</h1><div class="tag">POTTERY STUDIO</div></div>
+<button class="ib" id="undo" title="تراجع" aria-label="تراجع"><svg class="i"><use href="#i-undo"/></svg></button><button class="ib" id="redo" title="إعادة" aria-label="إعادة"><svg class="i"><use href="#i-redo"/></svg></button>
+<button class="ib modebtn" title="وضع التدوير" aria-label="وضع التدوير"><svg class="i"><use href="#i-hand"/></svg></button>
+<button class="ar" id="arBtn"><svg class="i"><use href="#i-cam"/></svg><span>AR</span></button></header>
+<main><canvas id="c"></canvas><div id="hint">ابدئي السحب على الفازة للرسم · ابدئي من الخلفية للتدوير</div></main>
+<section id="panel">
+<div class="tools">
+<button class="tool on" data-tool="brush"><svg class="i"><use href="#i-brush"/></svg>فرشاة</button>
+<button class="tool" data-tool="blend"><svg class="i"><use href="#i-blend"/></svg>دمج</button>
+<button class="tool" data-tool="pot"><svg class="i"><use href="#i-pot"/></svg>ملمس فخار</button>
+<button class="tool" data-tool="erase"><svg class="i"><use href="#i-erase"/></svg>ممحاة</button></div>
+<div class="sl">
+<label>الحجم<input type="range" id="size" min="3" max="60" value="14"></label>
+<label>الشفافية<input type="range" id="flow" min="5" max="100" value="75"></label>
+<label>الحدّة<input type="range" id="hard" min="0" max="100" value="55"></label></div>
+<div class="sw" id="sw"><input type="color" id="pick" value="#e56a38"><button class="fill" id="fill"><svg class="i"><use href="#i-bucket"/></svg>املئي الكل</button></div>
+</section>
+<div id="arroot"><div id="artop"><button class="ib" id="arexit" aria-label="خروج"><svg class="i"><use href="#i-close"/></svg></button><div class="g"><button class="ib" id="undo2" aria-label="تراجع"><svg class="i"><use href="#i-undo"/></svg></button><button class="ib" id="redo2" aria-label="إعادة"><svg class="i"><use href="#i-redo"/></svg></button><button class="ib modebtn" aria-label="وضع التدوير"><svg class="i"><use href="#i-hand"/></svg></button></div><button class="ib" id="arplace" style="min-width:56px" aria-label="ثبّتي الفازة"><svg class="i"><use href="#i-pin"/></svg></button></div><div id="arhint">الفازة قدّامك دلوقتي · حرّكي الموبايل لحد ما تظهر الحلقة الزرقا على الأرض، ودوسي على الشاشة أو الدبوس عشان تثبّتيها · صباعين للتكبير والتدوير</div></div>
+<div id="modal" hidden><div id="sheet"><div id="mvbox"></div>
+<p class="note">الـ AR بيشتغل من Chrome على أندرويد (محتاج Google Play Services for AR). الرسم بيظهر على الفازة في الكاميرا.</p>
+<div class="row"><a id="dl">تحميل GLB</a><button id="close">إغلاق</button></div></div></div>
+<div id="load"><div class="bar"><i></i></div><span id="loadtxt">جارٍ تحميل الفازة…</span></div>
+<script src="three.min.js"></script><script src="OrbitControls.js"></script><script src="GLTFLoader.js"></script><script src="GLTFExporter.js"></script>
+<script>
+/* ===== V1 — نفس الواجهة، محرّك أسرع للكاميرا والرسم =====
+   أهم التغييرات:
+   1) سياق WebGL متوافق مع XR من البداية (مفيش إعادة إنشاء للسياق لما الكاميرا تفتح).
+   2) الفازة بتظهر فوراً قدّام الكاميرا وبتتبع السطح لحد ما تثبّتيها (مش مستنية الحلقة الخضرا).
+   3) تكبير/تصغير وتدوير بصباعين في الـ AR فوري بدون تأخير.
+   4) رفع الجزء المتغيّر بس من الـ texture بدل الصورة كلها كل فريم.
+   5) معالجة اللمس مرة واحدة في الفريم + بحث أسرع عن نقطة اللمس على الفازة.
+   6) الظل بيتحسب لما الفازة تتحرك بس، والرسم في الوضع العادي بيحصل لما فيه تغيير بس.
+   7) model-viewer بيتحمّل بس لو احتجناه (كان بيحمّل نسخة تانية من three.js مع فتح الصفحة).
+*/
+const $=s=>document.querySelector(s),mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const W=1536,H=768,cv=$('#c');
+const ctxAttr={antialias:true,alpha:true,xrCompatible:true};
+const gl=cv.getContext('webgl2',ctxAttr)||cv.getContext('webgl',ctxAttr);
+const isGL2=typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext;
+const renderer=new THREE.WebGLRenderer({canvas:cv,context:gl,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.xr.enabled=true;
+let needsRender=true;const shadowsDirty=()=>{renderer.shadowMap.needsUpdate=true;needsRender=true};
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.01,10);cam.position.set(0,.2,.62);const holder=new THREE.Group();scene.add(holder);
+const ctrl=new THREE.OrbitControls(cam,cv);ctrl.target.set(0,.12,0);ctrl.enableDamping=true;ctrl.dampingFactor=.14;ctrl.enablePan=false;ctrl.minDistance=.25;ctrl.maxDistance=1.2;ctrl.update();
+ctrl.addEventListener('change',()=>needsRender=true);
+scene.add(new THREE.HemisphereLight(0xfffaf0,0x9a7a5a,.95));
+const dl=new THREE.DirectionalLight(0xfff1dc,.82);dl.position.set(.5,.9,.6);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);
+Object.assign(dl.shadow.camera,{left:-.4,right:.4,top:.4,bottom:-.4,near:.1,far:3});holder.add(dl,dl.target);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(.5,48),new THREE.ShadowMaterial({opacity:.2,color:0x6b3a1c}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;holder.add(ground);
+/* canvases */
+const paint=mk(W,H),pc=paint.getContext('2d'),base=mk(W,H),bc=base.getContext('2d'),bump=mk(W,H),kc=bump.getContext('2d');
+const grain=mk(256,256),gc=grain.getContext('2d'),sm=mk(72,72),sc2=sm.getContext('2d'),gd=sc2.createImageData(72,72);
+for(let i=0;i<5184;i++)gd.data[i*4+3]=Math.random()<.55?255:Math.random()*120;sc2.putImageData(gd,0,0);
+gc.imageSmoothingEnabled=true;gc.drawImage(sm,0,0,256,256);
+gc.fillStyle='#000';gc.globalAlpha=.3;for(let k=0;k<160;k++){gc.beginPath();gc.arc(Math.random()*256,Math.random()*256,2+Math.random()*5,0,6.28);gc.fill()}
+bc.fillStyle='#E6CCA5';bc.fillRect(0,0,W,H);
+kc.fillStyle='#808080';kc.fillRect(0,0,W,H);
+pc.drawImage(base,0,0);
+const tex=new THREE.CanvasTexture(paint),bumpTex=new THREE.CanvasTexture(bump);
+for(const t of[tex,bumpTex]){t.flipY=false;t.anisotropy=8}tex.encoding=THREE.sRGBEncoding;
+/* ---- partial texture upload: only the rectangle that changed goes to the GPU ---- */
+const dP={r:null},dK={r:null};let paintVer=0;
+function mark(d,x,y,rx,ry){if(d.r==='full')return;const a=Math.floor(x-rx-2),b=Math.floor(y-ry-2),c=Math.ceil(x+rx+2),e=Math.ceil(y+ry+2);
+if(!d.r)d.r=[a,b,c,e];else{const r=d.r;if(a<r[0])r[0]=a;if(b<r[1])r[1]=b;if(c>r[2])r[2]=c;if(e>r[3])r[3]=e}}
+const markFull=d=>{d.r='full'};
+function flush(t,d,src){const r=d.r;if(!r)return;d.r=null;needsRender=true;const pr=renderer.properties.get(t);
+if(r==='full'||!isGL2||!pr.__webglTexture||pr.__version!==t.version){t.needsUpdate=true;return}
+const x0=Math.max(0,r[0]),y0=Math.max(0,r[1]),x1=Math.min(W,r[2]),y1=Math.min(H,r[3]);if(x1<=x0||y1<=y0)return;
+if((x1-x0)*(y1-y0)>W*H*.55){t.needsUpdate=true;return}
+renderer.state.bindTexture(gl.TEXTURE_2D,pr.__webglTexture);
+gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+gl.pixelStorei(gl.UNPACK_ROW_LENGTH,W);gl.pixelStorei(gl.UNPACK_SKIP_PIXELS,x0);gl.pixelStorei(gl.UNPACK_SKIP_ROWS,y0);
+gl.texSubImage2D(gl.TEXTURE_2D,0,x0,y0,x1-x0,y1-y0,gl.RGBA,gl.UNSIGNED_BYTE,src);
+gl.pixelStorei(gl.UNPACK_ROW_LENGTH,0);gl.pixelStorei(gl.UNPACK_SKIP_PIXELS,0);gl.pixelStorei(gl.UNPACK_SKIP_ROWS,0);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
+gl.generateMipmap(gl.TEXTURE_2D)}
+/* model */
+let gltf,mesh,Lv=.6,PK=null;const T0=performance.now();
+const setLoad=(p,t)=>{const b=document.querySelector('#load .bar i');if(b)b.style.width=p+'%';if(t){const l=$('#loadtxt');if(l)l.textContent=t}};
+new THREE.GLTFLoader().load('vase.glb',g=>{gltf=g;g.scene.traverse(o=>{if(o.isMesh)mesh=o});
+mesh.material=new THREE.MeshStandardMaterial({map:tex,bumpMap:bumpTex,bumpScale:.7,roughness:.88,metalness:0,side:THREE.DoubleSide});mesh.castShadow=true;holder.add(g.scene);
+const P=mesh.geometry.attributes.position,U=mesh.geometry.attributes.uv;let s=0;
+for(let i=1;i<P.count&&U.getX(i)===0;i++)s+=Math.hypot(P.getX(i)-P.getX(i-1),P.getY(i)-P.getY(i-1));Lv=s||.6;buildPick();shadowsDirty();setLoad(100,'جاهزة!');const wait=Math.max(0,1100-(performance.now()-T0));setTimeout(()=>{$('#load').classList.add('out');setTimeout(()=>$('#load').remove(),650)},wait)},
+e=>{if(e.total)setLoad(Math.round(e.loaded/e.total*95))},
+()=>setLoad(0,'تعذّر تحميل vase.glb. افتحي الصفحة من رابط الموقع (مش من الملف مباشرة).'));
+function fit(){if(renderer.xr.isPresenting)return;const m=$('main'),w=m.clientWidth,h=m.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();needsRender=true}
+new ResizeObserver(fit).observe($('main'));
+/* ---- fast picking: triangles grouped in horizontal slices of the vase ---- */
+function buildPick(){const g=mesh.geometry;if(!g.index)return;const P=g.attributes.position,U=g.attributes.uv,I=g.index.array;g.computeBoundingBox();
+const bb=g.boundingBox,NB=96,y0=bb.min.y,sy=(bb.max.y-y0)/NB||1,bins=Array.from({length:NB},()=>[]);
+for(let t=0;t<I.length;t+=3){const a=P.getY(I[t]),b=P.getY(I[t+1]),c=P.getY(I[t+2]);
+const b0=Math.max(0,Math.floor((Math.min(a,b,c)-y0)/sy)),b1=Math.min(NB-1,Math.floor((Math.max(a,b,c)-y0)/sy));for(let k=b0;k<=b1;k++)bins[k].push(t)}
+PK={bins:bins.map(a=>Uint32Array.from(a)),y0,sy,NB,bb,P,U,I,seen:new Uint32Array(I.length/3),stamp:0}}
+const _inv=new THREE.Matrix4(),_lr=new THREE.Ray(),_va=new THREE.Vector3(),_vb=new THREE.Vector3(),_vc=new THREE.Vector3(),_hp=new THREE.Vector3(),_best=new THREE.Vector3(),
+_ua=new THREE.Vector2(),_ub=new THREE.Vector2(),_uc=new THREE.Vector2();
+function pick(worldRay){mesh.updateWorldMatrix(true,false);_inv.copy(mesh.matrixWorld).invert();_lr.copy(worldRay).applyMatrix4(_inv);
+const o=_lr.origin,d=_lr.direction,bb=PK.bb;let t0=0,t1=Infinity;
+for(const k of['x','y','z']){const mn=bb.min[k]-1e-4,mx=bb.max[k]+1e-4;if(Math.abs(d[k])<1e-9){if(o[k]<mn||o[k]>mx)return null;continue}
+let a=(mn-o[k])/d[k],b=(mx-o[k])/d[k];if(a>b){const q=a;a=b;b=q}if(a>t0)t0=a;if(b<t1)t1=b;if(t0>t1)return null}
+const ya=o.y+d.y*t0,yb=o.y+d.y*t1,lo=Math.max(0,Math.floor((Math.min(ya,yb)-PK.y0)/PK.sy)),hi=Math.min(PK.NB-1,Math.floor((Math.max(ya,yb)-PK.y0)/PK.sy));
+const{P,U,I,seen}=PK,st=++PK.stamp;let bd=Infinity,bt=-1;
+for(let k=lo;k<=hi;k++){const bin=PK.bins[k];for(let j=0;j<bin.length;j++){const t=bin[j],ti=t/3;if(seen[ti]===st)continue;seen[ti]=st;
+_va.fromBufferAttribute(P,I[t]);_vb.fromBufferAttribute(P,I[t+1]);_vc.fromBufferAttribute(P,I[t+2]);
+if(_lr.intersectTriangle(_va,_vb,_vc,false,_hp)){const dd=_hp.distanceToSquared(o);if(dd<bd){bd=dd;bt=t;_best.copy(_hp)}}}}
+if(bt<0)return null;_va.fromBufferAttribute(P,I[bt]);_vb.fromBufferAttribute(P,I[bt+1]);_vc.fromBufferAttribute(P,I[bt+2]);
+_ua.fromBufferAttribute(U,I[bt]);_ub.fromBufferAttribute(U,I[bt+1]);_uc.fromBufferAttribute(U,I[bt+2]);
+const uv=THREE.Triangle.getUV(_best,_va,_vb,_vc,_ua,_ub,_uc,new THREE.Vector2());
+return{local:_best.clone(),point:_best.clone().applyMatrix4(mesh.matrixWorld),uv}}
+const reticle=new THREE.Mesh(new THREE.RingGeometry(.07,.09,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x3ab3e4}));reticle.matrixAutoUpdate=false;reticle.visible=false;scene.add(reticle);
+let inAR=false,hitSource=null,placing=true,arSupported=false,placedOnce=false;
+const _tp=new THREE.Vector3(),_cp=new THREE.Vector3(),_cq=new THREE.Quaternion(),_cs=new THREE.Vector3(),_fw=new THREE.Vector3();
+function followSurface(frame){let target=null,surf=false;
+if(frame&&hitSource){const r=frame.getHitTestResults(hitSource);
+if(r.length){const pose=r[0].getPose(renderer.xr.getReferenceSpace());if(pose){reticle.visible=true;reticle.matrix.fromArray(pose.transform.matrix);target=_tp.setFromMatrixPosition(reticle.matrix);surf=true}}else reticle.visible=false}
+if(!target){/* لسه مفيش سطح: الفازة تفضل قدّام الكاميرا علطول */
+const xc=renderer.xr.getCamera(cam);((xc.cameras&&xc.cameras[0])||xc).matrixWorld.decompose(_cp,_cq,_cs);_fw.set(0,0,-1).applyQuaternion(_cq);_fw.y=0;
+if(_fw.lengthSq()<1e-6)_fw.set(0,0,-1);_fw.normalize();target=_tp.copy(_cp).addScaledVector(_fw,.75);target.y-=.35}
+if(!placedOnce){holder.position.copy(target);placedOnce=true}else holder.position.lerp(target,surf?.45:.3);
+holder.visible=true;shadowsDirty()}
+renderer.setAnimationLoop((t,frame)=>{processInput();flush(tex,dP,paint);flush(bumpTex,dK,bump);
+if(renderer.xr.isPresenting){if(placing)followSurface(frame);else reticle.visible=false;renderer.render(scene,cam);return}
+if(ctrl.update())needsRender=true;if(needsRender){needsRender=false;renderer.render(scene,cam)}});
+/* state */
+let tool='brush',color='#e56a38',mode='paint',painting=false,last=null,carry=null,strokeT0=0,pend=null,travel=0,sx=0,sy=0;
+const val=id=>+$('#'+id).value,rgbOf=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(',');
+const T=[mk(1,1),mk(1,1),mk(1,1)],tmp=(i,w,h)=>{const c=T[i];if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,w,h);return{cv:c,c:x}};
+function radial(c,x,y,rx,ry,rgb,a,hard){c.save();c.translate(x,y);c.scale(rx,ry);const g=c.createRadialGradient(0,0,0,0,0,1),h=Math.min(.98,hard);
+g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(h,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,6.2832);c.fill();c.restore()}
+const dim=(rx,ry)=>[Math.ceil(rx*2)+2,Math.ceil(ry*2)+2];
+function erase(x,y,rx,ry,a,hard){const[w,h]=dim(rx,ry),t=tmp(0,w,h);radial(t.c,w/2,h/2,rx,ry,'0,0,0',a,hard);t.c.globalCompositeOperation='source-in';
+t.c.drawImage(base,x-w/2,y-h/2,w,h,0,0,w,h);pc.drawImage(t.cv,x-w/2,y-h/2);radial(kc,x,y,rx,ry,'128,128,128',a,hard)}
+function pot(x,y,rx,ry,a){const[w,h]=dim(rx,ry);
+const g=(rgb,al,cx)=>{const t=tmp(2,w,h);radial(t.c,w/2,h/2,rx,ry,rgb,al,.5);t.c.globalCompositeOperation='destination-in';t.c.save();
+t.c.translate(-Math.random()*256,-Math.random()*256);t.c.fillStyle=t.c.createPattern(grain,'repeat');t.c.fillRect(0,0,w+256,h+256);t.c.restore();cx.drawImage(t.cv,x-w/2,y-h/2)};
+g(rgbOf(color),Math.min(1,a*1.6),pc);g('255,255,255',a*.8,kc)}
+function blend(x,y,rx,ry,a){const[w,h]=dim(rx,ry),s=tmp(0,w,h);s.c.drawImage(paint,x-w/2,y-h/2,w,h,0,0,w,h);
+if(!carry){carry=mk(Math.min(w,256),Math.min(h,256));carry.getContext('2d').drawImage(s.cv,0,0,carry.width,carry.height);return}
+const m=tmp(1,w,h);m.c.drawImage(carry,0,0,w,h);m.c.globalCompositeOperation='destination-in';radial(m.c,w/2,h/2,rx,ry,'0,0,0',a,.15);
+pc.drawImage(m.cv,x-w/2,y-h/2);const cc=carry.getContext('2d');cc.globalAlpha=.3;cc.drawImage(s.cv,0,0,carry.width,carry.height);cc.globalAlpha=1}
+function stamp(x,y,rx,ry){const flow=val('flow')/100,a=Math.max(.03,flow*flow),hard=val('hard')/100;
+for(const o of[-W,0,W]){const X=x+o;if(X+rx<0||X-rx>W)continue;
+if(tool==='brush')radial(pc,X,y,rx,ry,rgbOf(color),a,hard);else if(tool==='erase')erase(X,y,rx,ry,Math.max(.1,flow),hard);
+else if(tool==='pot')pot(X,y,rx,ry,a);else blend(X,y,rx,ry,Math.min(1,.15+flow*.7));
+mark(dP,X,y,rx,ry);if(tool==='erase'||tool==='pot')mark(dK,X,y,rx,ry)}paintVer++}
+function stroke(h){const p=h.local,r=Math.max(.02,Math.hypot(p.x,p.z)),sz=val('size')/1000;
+const rx=Math.min(250,sz*W/(2*Math.PI*r)),ry=Math.min(250,sz*H/Lv),x=h.uv.x*W,y=h.uv.y*H;
+if(last&&p.distanceTo(last.p)<.09){let dx=x-last.x;if(dx>W/2)dx-=W;else if(dx<-W/2)dx+=W;const dy=y-last.y,n=Math.min(150,Math.max(1,Math.ceil(Math.hypot(dx/rx,dy/ry)/.35)));
+for(let k=1;k<=n;k++)stamp(((last.x+dx*k/n)%W+W)%W,last.y+dy*k/n,rx,ry)}else stamp(x,y,rx,ry);last={x,y,p:p.clone()}}
+/* picking */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function hit(e){if(!mesh)return null;
+if(renderer.xr.isPresenting){const xc=renderer.xr.getCamera(cam),vc=(xc.cameras&&xc.cameras[0])||xc,x=e.clientX/innerWidth*2-1,y=-(e.clientY/innerHeight)*2+1;
+const o=new THREE.Vector3().setFromMatrixPosition(vc.matrix),inv=new THREE.Matrix4().copy(vc.projectionMatrix).invert();
+ray.set(o,new THREE.Vector3(x,y,.5).applyMatrix4(inv).applyMatrix4(vc.matrix).sub(o).normalize())}
+else{const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam)}
+if(PK)return pick(ray.ray);const i=ray.intersectObject(mesh,false)[0];return i?{local:mesh.worldToLocal(i.point.clone()),point:i.point,uv:i.uv}:null}
+/* undo/redo: GPU-side canvas copies instead of getImageData (no readback stall) */
+const UN=[],RE=[],POOL=[],getC=()=>POOL.pop()||mk(W,H),rel=c=>{if(c&&POOL.length<8)POOL.push(c)};
+function copyTo(dst,src){const x=dst.getContext('2d');x.globalCompositeOperation='copy';x.drawImage(src,0,0);x.globalCompositeOperation='source-over';return dst}
+const capture=wb=>({p:copyTo(getC(),paint),k:wb?copyTo(getC(),bump):null}),drop=s=>{rel(s.p);rel(s.k)};
+function restore(s){copyTo(paint,s.p);markFull(dP);if(s.k){copyTo(bump,s.k);markFull(dK)}paintVer++}
+const snap=wb=>{UN.push(capture(wb));if(UN.length>12)drop(UN.shift());RE.forEach(drop);RE.length=0};
+function undo(){if(!UN.length)return;const s=UN.pop();RE.push(capture(!!s.k));restore(s);drop(s)}
+function redo(){if(!RE.length)return;const s=RE.pop();UN.push(capture(!!s.k));restore(s);drop(s)}
+function cancelStroke(){const s=UN.pop();if(s){restore(s);drop(s)}}
+/* pointer: down is handled at once, moves are merged and processed once per frame */
+const ptrs=new Map();let rot=null,pinch=null;
+function pinchM(){const[a,b]=[...ptrs.values()];return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,a:Math.atan2(b.y-a.y,b.x-a.x)}}
+function down(e){if(e.target!==e.currentTarget)return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(ptrs.size>=2){/* صباعين = تكبير/تدوير، والنقطة اللي اترسمت بالغلط بتتشال */
+if(painting){painting=false;pend=null;last=null;if(performance.now()-strokeT0<600||travel<24)cancelStroke()}rot=null;
+if(inAR){const m=pinchM();pinch={d0:m.d,a0:m.a,s0:holder.scale.x,r0:holder.rotation.y};try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}}
+else ctrl.enabled=true;return}
+if(inAR&&placing){lockPlacement();return}
+if(inAR&&mode==='rotate'){rot={x:e.clientX};e.currentTarget.setPointerCapture(e.pointerId);return}
+if(mode!=='paint')return;if(!e.isPrimary){painting=false;ctrl.enabled=true;return}
+const h=hit(e);if(!h)return;ctrl.enabled=false;painting=true;last=null;carry=null;strokeT0=performance.now();travel=0;sx=e.clientX;sy=e.clientY;snap(tool==='erase'||tool==='pot');e.currentTarget.setPointerCapture(e.pointerId);stroke(h)}
+function move(e){const p=ptrs.get(e.pointerId);if(p){p.x=e.clientX;p.y=e.clientY}
+if(pinch&&ptrs.size>=2){const m=pinchM();holder.scale.setScalar(Math.min(5,Math.max(.25,pinch.s0*m.d/pinch.d0)));holder.rotation.y=pinch.r0-(m.a-pinch.a0);shadowsDirty();return}
+if(rot){holder.rotation.y+=(e.clientX-rot.x)*.012;rot.x=e.clientX;shadowsDirty();return}if(painting){travel=Math.max(travel,Math.hypot(e.clientX-sx,e.clientY-sy));pend={clientX:e.clientX,clientY:e.clientY}}}
+function processInput(){if(painting&&pend){const h=hit(pend);pend=null;if(h)stroke(h)}}
+function up(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size){if(painting&&pend)processInput();painting=false;last=null;rot=null;pend=null;ctrl.enabled=true}}
+cv.addEventListener('pointerdown',down,true);
+for(const el of[cv,$('#arroot')]){if(el!==cv)el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move)}
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+/* UI */
+/* ألوان البوستر: فخار، أحمر العنوان، رمل، حجر، نخل، زرع، النيل، الجبل، جرار رمادي، حبر */
+const cols=['#e56a38','#bc3529','#f8b05e','#fed8a3','#faf7f0','#478144','#93a63f','#3ab3e4','#0168a6','#87a5d5','#4d4b4f','#3f3c37'];
+const sw=$('#sw'),pick_=$('#pick');
+function setColor(c,b){color=c;pick_.value=c;sw.querySelectorAll('button:not(.fill)').forEach(x=>x.classList.toggle('on',x===b))}
+cols.forEach((c,i)=>{const b=document.createElement('button');b.style.background=c;b.onclick=()=>setColor(c,b);sw.insertBefore(b,pick_);if(!i)b.classList.add('on')});
+pick_.oninput=e=>setColor(e.target.value,null);
+document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('on',x===b))});
+$('#undo').onclick=undo;$('#redo').onclick=redo;
+$('#fill').onclick=()=>{snap(false);pc.fillStyle=color;pc.fillRect(0,0,W,H);markFull(dP);paintVer++};
+const icon=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+function setMode(m){mode=m;document.querySelectorAll('.modebtn').forEach(b=>{b.classList.toggle('on',m==='rotate');b.innerHTML=icon(m==='paint'?'hand':'brush')})}
+document.querySelectorAll('.modebtn').forEach(b=>b.onclick=()=>setMode(mode==='paint'?'rotate':'paint'));
+$('#undo2').onclick=undo;$('#redo2').onclick=redo;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}});
+/* AR fallback (Scene Viewer / Quick Look): model-viewer loads only when needed, export is cached */
+let url=null,urlVer=-1,mvP=null;
+const loadMV=()=>mvP||(mvP=new Promise((res,rej)=>{const s=document.createElement('script');s.type='module';s.src='model-viewer.min.js';s.onload=res;s.onerror=()=>{mvP=null;rej()};document.head.appendChild(s)}));
+function exportGLB(){return new Promise(res=>{const m=mesh.clone(),et=new THREE.Texture(paint);et.format=THREE.RGBFormat;et.flipY=false;et.encoding=THREE.sRGBEncoding;
+m.material=new THREE.MeshStandardMaterial({map:et,roughness:.88,metalness:0,side:THREE.DoubleSide});new THREE.GLTFExporter().parse(m,res,{binary:true})})}
+function showModal(){$('#mvbox').innerHTML=`<model-viewer src="${url}" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" camera-controls auto-rotate shadow-intensity="1" environment-image="neutral" interaction-prompt="none" alt="الفازة"><button slot="ar-button" class="arbtn">افتحي بالكاميرا (AR)</button></model-viewer>`;
+const d=$('#dl');d.href=url;d.download='vase-painted.glb';$('#modal').hidden=false}
+async function fallbackAR(){const b=$('#arBtn').querySelector('span');b.textContent='جارٍ التجهيز…';
+try{if(urlVer!==paintVer||!url){const v=paintVer,[r]=await Promise.all([exportGLB(),loadMV()]);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([r],{type:'model/gltf-binary'}));urlVer=v}else await loadMV();showModal()}
+finally{b.textContent='AR'}}
+const idle=f=>(window.requestIdleCallback||setTimeout)(f,{timeout:4000});
+if(navigator.xr)navigator.xr.isSessionSupported('immersive-ar').then(v=>{arSupported=v;if(!v)idle(()=>loadMV().catch(()=>{}))}).catch(()=>idle(()=>loadMV().catch(()=>{})));
+else idle(()=>loadMV().catch(()=>{}));
+/* WebXR */
+const panelHome=$('#panel').nextSibling,root=$('#arroot');
+function lockPlacement(){holder.visible=true;placing=false;reticle.visible=false;$('#arplace').innerHTML=icon('move');$('#arhint').hidden=true;shadowsDirty()}
+async function startAR(){let s;try{
+s=await navigator.xr.requestSession('immersive-ar',{requiredFeatures:['hit-test'],optionalFeatures:['dom-overlay'],domOverlay:{root}});
+if(!s.domOverlayState){await s.end();throw 0}
+inAR=true;placing=true;placedOnce=false;holder.visible=false;holder.scale.setScalar(1);setMode('paint');$('#arplace').innerHTML=icon('pin');$('#arhint').hidden=false;root.classList.add('live');root.appendChild($('#panel'));
+s.addEventListener('end',()=>{inAR=false;hitSource=null;reticle.visible=false;pinch=null;ptrs.clear();root.classList.remove('live');document.body.insertBefore($('#panel'),panelHome);
+holder.visible=true;holder.position.set(0,0,0);holder.rotation.y=0;holder.scale.setScalar(1);setMode('paint');shadowsDirty();fit()});
+renderer.xr.setReferenceSpaceType('local');
+const[,vs]=await Promise.all([renderer.xr.setSession(s),s.requestReferenceSpace('viewer')]);
+hitSource=await s.requestHitTestSource({space:vs})}
+catch(e){if(s&&inAR){try{await s.end()}catch(_){}}fallbackAR()}}
+$('#arBtn').onclick=()=>{if(!gltf)return;arSupported&&navigator.xr?startAR():fallbackAR()};
+$('#arexit').onclick=()=>{const s=renderer.xr.getSession();s&&s.end()};
+$('#arplace').onclick=()=>{if(placing)lockPlacement();else{placing=true;$('#arplace').innerHTML=icon('pin');$('#arhint').hidden=false}};
+$('#close').onclick=()=>{$('#modal').hidden=true;$('#mvbox').innerHTML=''};
+</script></body></html>
